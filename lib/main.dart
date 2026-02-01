@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 void main() {
   runApp(
-    const MaterialApp(debugShowCheckedModeBanner: false, home: CreerCompte()),
+    const MaterialApp(debugShowCheckedModeBanner: false, home: LoginEleveur()),
   );
 }
 
@@ -157,7 +157,7 @@ class _LoginEleveurState extends State<LoginEleveur> {
                         child: Text(
                           'Besoin d\'aide ? Contactez le support',
                           style: TextStyle(
-                            color: Colors.green[700],
+                            color: const Color.fromARGB(255, 23, 22, 26),
                             fontSize: 13,
                           ),
                         ),
@@ -168,36 +168,21 @@ class _LoginEleveurState extends State<LoginEleveur> {
                       SizedBox(
                         width: double.infinity,
                         height: 55,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green[700],
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                            elevation: 5,
-                          ),
+                        child: TextButton(
                           onPressed: () {
-                            // Action quand on clique : on affiche le nom dans la console
-                            print("Compte créé pour :  ");
-
-                            // ICI : On pourra naviguer vers l'étape suivante !
+                            // --- NAVIGATION VERS CREER COMPTE ---
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const CreerCompte(),
+                              ),
+                            );
                           },
-                          child: const Text(
-                            "CRÉER MON COMPTE",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                      ),
 
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text(
-                          "Déjà un compte ? Se connecter",
-                          style: TextStyle(color: Colors.green),
+                          child: const Text(
+                            "Déjà un compte ? Se Cree un compte",
+                            style: TextStyle(color: Colors.green),
+                          ),
                         ),
                       ),
                     ],
@@ -220,11 +205,13 @@ class CreerCompte extends StatefulWidget {
 }
 
 class _CreerCompteState extends State<CreerCompte> {
-  final TextEditingController _nomFerme = TextEditingController();
+  // --- 🧠 LES ESPIONS (MÉMOIRE) ---
+  final TextEditingController _nomComplet = TextEditingController();
   final TextEditingController _emailEleveur = TextEditingController();
   final TextEditingController _numeroTelephone = TextEditingController();
   final TextEditingController _nomville = TextEditingController();
   final TextEditingController _passEleveur = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -233,30 +220,26 @@ class _CreerCompteState extends State<CreerCompte> {
         height: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            // Dégradé
-            colors: [
-              Color(0xFF1B5E20),
-              Color(0xFFC8E6C9),
-            ], // Liste de couleurs (Vert Pro)
-            begin: Alignment.topCenter, // Commence en haut
-            end: Alignment.bottomCenter, // Finit en bas
+            colors: [Color(0xFF1B5E20), Color(0xFFC8E6C9)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
           ),
         ),
-
         child: Center(
           child: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.all(20.0),
               child: Card(
-                elevation: 2,
+                elevation: 10, // Augmenté pour plus de style
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(11),
+                  padding: const EdgeInsets.all(25), // Plus d'espace interne
                   child: Column(
                     children: [
-                      CircleAvatar(
+                      // --- LOGO ---
+                      const CircleAvatar(
                         radius: 55,
                         backgroundColor: Color(0xFFE8F5E9),
                         child: CircleAvatar(
@@ -270,7 +253,7 @@ class _CreerCompteState extends State<CreerCompte> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      Text(
+                      const Text(
                         "Créer un compte",
                         style: TextStyle(
                           fontSize: 26,
@@ -279,21 +262,21 @@ class _CreerCompteState extends State<CreerCompte> {
                           letterSpacing: 1.5,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      Text(
+                      const Text(
                         "Rejoignez Rabbit Manager dès aujourd'hui !",
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 13,
                           color: Colors.grey,
                           fontWeight: FontWeight.w500,
                         ),
+                        textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 30),
+
                       _Itemsaisirnom(
                         nom: "Nom complet",
-                        controleur: _nomFerme,
+                        controleur: _nomComplet,
                         icon: Icons.person_outline,
-                        clavier: TextInputType.text,
                       ),
                       _Itemsaisirnom(
                         nom: "Adresse email",
@@ -308,16 +291,62 @@ class _CreerCompteState extends State<CreerCompte> {
                         modepasse: true,
                       ),
                       _Itemsaisirnom(
-                        nom: "Numero de téléphone",
+                        nom: "Numéro de téléphone",
                         controleur: _numeroTelephone,
                         icon: Icons.phone_outlined,
                         clavier: TextInputType.phone,
                       ),
                       _Itemsaisirnom(
-                        nom: "ville",
+                        nom: "Ville",
                         controleur: _nomville,
                         icon: Icons.location_city_outlined,
-                        clavier: TextInputType.text,
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      // --- 🔘 LE BOUTON FINAL (AJOUTÉ) ---
+                      SizedBox(
+                        width: double.infinity,
+                        height: 55,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green[700],
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            elevation: 5,
+                          ),
+                          onPressed: () {
+                            // Action quand on clique : on affiche le nom dans la console
+                            print("Compte créé pour : ${_nomComplet.text}");
+
+                            // ICI : On pourra naviguer vers l'étape suivante !
+                          },
+                          child: const Text(
+                            "CRÉER MON COMPTE",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      TextButton(
+                        onPressed: () {
+                          // --- NAVIGATION VERS CREER COMPTE ---
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoginEleveur(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          "Déjà un compte ? Connectez-vous",
+                          style: TextStyle(color: Colors.green),
+                        ),
                       ),
                     ],
                   ),
@@ -330,6 +359,7 @@ class _CreerCompteState extends State<CreerCompte> {
     );
   }
 
+  // --- TA FONCTION MAGIQUE ---
   Widget _Itemsaisirnom({
     required String nom,
     required IconData icon,
@@ -338,7 +368,7 @@ class _CreerCompteState extends State<CreerCompte> {
     TextInputType clavier = TextInputType.text,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20.0),
+      padding: const EdgeInsets.only(bottom: 15.0),
       child: TextField(
         controller: controleur,
         obscureText: modepasse,
