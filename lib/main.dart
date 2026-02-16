@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:projetelevage/pages/messagerie.dart';
+import 'package:projetelevage/pages/sante.dart';
+import 'package:projetelevage/pages/shop.dart';
+import 'package:projetelevage/pages/accueil.dart';
 
 void main() {
-  runApp(
-    const MaterialApp(debugShowCheckedModeBanner: false, home: LoginEleveur()),
-  );
+  runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: HomPage()));
 }
 
 class LoginEleveur extends StatefulWidget {
@@ -18,7 +20,6 @@ class _LoginEleveurState extends State<LoginEleveur> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passController = TextEditingController();
 
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       // On utilise un Container pour mettre le DÉGRADÉ sur toute la page
@@ -180,7 +181,7 @@ class _LoginEleveurState extends State<LoginEleveur> {
                           },
 
                           child: const Text(
-                            "Déjà un compte ? Se Cree un compte",
+                            "Déjà un compte ?  Cree un compte",
                             style: TextStyle(color: Colors.green),
                           ),
                         ),
@@ -383,6 +384,45 @@ class _CreerCompteState extends State<CreerCompte> {
             borderSide: BorderSide.none,
           ),
         ),
+      ),
+    );
+  }
+}
+
+class HomPage extends StatefulWidget {
+  const HomPage({super.key});
+
+  @override
+  State<HomPage> createState() => _HomPageState();
+}
+
+class _HomPageState extends State<HomPage> {
+  final pages = [Accueil(), SanteEtGestion(), Messagerie(), ShoppingEtVente()];
+  int indexpages = 0;
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: pages[indexpages],
+      // Fin du body
+      bottomNavigationBar: NavigationBar(
+        onDestinationSelected: (int Index) {
+          setState(() {
+            indexpages = Index;
+          });
+        },
+        backgroundColor: Colors.blueGrey,
+        destinations: [
+          NavigationDestination(icon: Icon(Icons.home), label: "accueil"),
+          NavigationDestination(
+            icon: Icon(Icons.health_and_safety),
+            label: "sante",
+          ),
+          NavigationDestination(icon: Icon(Icons.message), label: "messagerie"),
+          NavigationDestination(
+            icon: Icon(Icons.add_shopping_cart),
+            label: "shop",
+          ),
+        ],
       ),
     );
   }
