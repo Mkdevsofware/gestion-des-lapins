@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:projetelevage/pages/notification.dart';
 
 // ici on met cece pour que flutter reconnaisse auto c est un appbar
-PreferredSizeWidget buildMonappbar(BuildContext context, String titre) {
+PreferredSizeWidget buildMonappbar(
+  BuildContext context,
+  String titre,
+  VoidCallback clicSurNotif,
+) {
   return AppBar(
     elevation: 10,
     backgroundColor: Colors.green[700],
@@ -22,25 +25,20 @@ PreferredSizeWidget buildMonappbar(BuildContext context, String titre) {
     title: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          "Tableau de bord",
+        Text(
+          titre,
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         Text(
-          "La ferme de Tamo • ${DateTime.now().day}/${DateTime.now().month}",
+          "La ferme de christian chega• ${DateTime.now().day}/${DateTime.now().month}",
           style: const TextStyle(color: Colors.white70, fontSize: 12),
         ),
       ],
     ),
     actions: [
       IconButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (c) => Notifications()),
-          );
-        },
         icon: const Icon(Icons.notifications_none, color: Colors.white),
+        onPressed: clicSurNotif,
       ),
     ],
   );

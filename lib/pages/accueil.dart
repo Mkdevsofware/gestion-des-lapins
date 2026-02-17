@@ -94,166 +94,165 @@ class _AccueilState extends State<Accueil> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[100], // Fond gris clair
-      appBar: buildMonappbar(context, "Tableau de bord"),
-      drawer: Mondrawer(),
-      // --- 2. LE CORPS ---
-      body: Column(
-        children: [
-          // A. LE RÉSUMÉ DU CHEPTEL
-          Card(
-            margin: const EdgeInsets.all(15),
-            elevation: 5,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
-
-            child: Container(
-              // 1. DÉCORATION : C'est ici que l'on met le dégradé
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(
-                  25,
-                ), // On arrondit le dégradé comme la carte
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFF0D47A1), // Bleu nuit profond (Sérieux)
-                    Color(0xFF1B5E20), // Vert forêt (Ferme)
-                    Color(0xFF4CAF50), // Vert herbe (Vie)
-                  ],
+    return SingleChildScrollView(
+      // On passe à la page Notifications
+      child:
+          // // --- 2. LE CORPS ---
+          Column(
+            children: [
+              // A. LE RÉSUMÉ DU CHEPTEL
+              Card(
+                margin: const EdgeInsets.all(15),
+                elevation: 5,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
                 ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: Column(
-                  children: [
-                    const Text(
-                      "BILAN DU CHEPTEL",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.green,
-                      ),
-                    ),
-                    const Divider(height: 25),
 
-                    // ON UTILISE WRAP POUR ÉVITER L'ÉCRAN ROUGE
-                    Wrap(
-                      spacing: 20, // Espace entre les blocs
-                      runSpacing: 20, // Espace si ça saute à la ligne
-                      alignment: WrapAlignment.center,
+                child: Container(
+                  // 1. DÉCORATION : C'est ici que l'on met le dégradé
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(
+                      25,
+                    ), // On arrondit le dégradé comme la carte
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xFF0D47A1), // Bleu nuit profond (Sérieux)
+                        Color(0xFF1B5E20), // Vert forêt (Ferme)
+                        Color(0xFF4CAF50), // Vert herbe (Vie)
+                      ],
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Column(
                       children: [
-                        _recapdeslapins(
-                          "Mâles",
-                          nbrmale,
-                          Colors.blue,
-                          Icons.male,
+                        const Text(
+                          "BILAN DU CHEPTEL",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green,
+                          ),
                         ),
-                        _recapdeslapins(
-                          "Femelles",
-                          nbrfem,
-                          Colors.pink,
-                          Icons.female,
-                        ),
-                        _recapdeslapins(
-                          "Gestantes",
-                          nbrgestante,
-                          Colors.orange,
-                          Icons.pregnant_woman,
-                        ),
-                        _recapdeslapins(
-                          "Lapereaux",
-                          nbrlapereaux,
-                          Colors.brown,
-                          Icons.child_friendly,
+                        const Divider(height: 25),
+
+                        // ON UTILISE WRAP POUR ÉVITER L'ÉCRAN ROUGE
+                        Wrap(
+                          spacing: 20, // Espace entre les blocs
+                          runSpacing: 20, // Espace si ça saute à la ligne
+                          alignment: WrapAlignment.center,
+                          children: [
+                            _recapdeslapins(
+                              "Mâles",
+                              nbrmale,
+                              Colors.blue,
+                              Icons.male,
+                            ),
+                            _recapdeslapins(
+                              "Femelles",
+                              nbrfem,
+                              Colors.pink,
+                              Icons.female,
+                            ),
+                            _recapdeslapins(
+                              "Gestantes",
+                              nbrgestante,
+                              Colors.orange,
+                              Icons.pregnant_woman,
+                            ),
+                            _recapdeslapins(
+                              "Lapereaux",
+                              nbrlapereaux,
+                              Colors.brown,
+                              Icons.child_friendly,
+                            ),
+                          ],
                         ),
                       ],
                     ),
+                  ),
+                ),
+              ),
+
+              // B. TITRE DE LA LISTE
+              const SizedBox(height: 10),
+              SizedBox(
+                height: 130,
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  scrollDirection: Axis.horizontal,
+
+                  children: [
+                    _comptera(
+                      "Compteur des nains",
+                      "nain",
+                      Colors.purple,
+                      Icons.filter_vintage,
+                    ),
+                    _comptera(
+                      "Compteur des géants",
+                      "géant",
+                      Colors.teal,
+                      Icons.apartment,
+                    ),
+                    _comptera(
+                      "Compteur des hybrides",
+                      "hybride",
+                      Colors.red,
+                      Icons.merge_type,
+                    ),
+                    _comptera(
+                      "Compteur des malades",
+                      "malade",
+                      Colors.black,
+                      Icons.healing,
+                    ),
                   ],
                 ),
               ),
-            ),
+
+              // C. LA LISTE DES LAPINS (Ici on peut faire un ListView.builder plus tard
+              // 1. L'ÉLASTIQUE
+              Expanded(
+                child: ListView.builder(
+                  // 2. LA MACHINE COMPTE LES LAPINS
+                  itemCount: meslapins.length,
+                  itemBuilder: (context, index) {
+                    // 3. ON ATTRAPE LE LAPIN N°index
+                    final lapin = meslapins[index];
+
+                    // 4. ON DESSINE LA CARTE POUR CE LAPIN
+                    return Card(
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 8,
+                      ),
+                      elevation: 3,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: ListTile(
+                        leading: const Icon(Icons.pets, color: Colors.green),
+                        title: Text(
+                          "ID : ${lapin.id} (${lapin.race})",
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(
+                          "Sexe : ${lapin.sexe == "male" ? "Mâle" : "Femelle"} • Malade : ${lapin.estmalade ? "Oui" : "Non"}",
+                        ),
+                        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                        // --- ÉTAPE SUIVANTE : LE CLIC ---
+                        onTap: () {
+                          print("Cliqué sur le lapin : ${lapin.id}");
+                        },
+                      ),
+                    ); // Fin de la Card
+                  }, // Fin du itemBuilder
+                ), // Fin de la ListView.builder
+              ), // Fin de l'Expanded
+            ], // Fin des enfants du Column
           ),
-
-          // B. TITRE DE LA LISTE
-          const SizedBox(height: 10),
-          SizedBox(
-            height: 130,
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              scrollDirection: Axis.horizontal,
-
-              children: [
-                _comptera(
-                  "Compteur des nains",
-                  "nain",
-                  Colors.purple,
-                  Icons.filter_vintage,
-                ),
-                _comptera(
-                  "Compteur des géants",
-                  "géant",
-                  Colors.teal,
-                  Icons.apartment,
-                ),
-                _comptera(
-                  "Compteur des hybrides",
-                  "hybride",
-                  Colors.red,
-                  Icons.merge_type,
-                ),
-                _comptera(
-                  "Compteur des malades",
-                  "malade",
-                  Colors.black,
-                  Icons.healing,
-                ),
-              ],
-            ),
-          ),
-
-          // C. LA LISTE DES LAPINS (Ici on peut faire un ListView.builder plus tard
-          // 1. L'ÉLASTIQUE
-          Expanded(
-            child: ListView.builder(
-              // 2. LA MACHINE COMPTE LES LAPINS
-              itemCount: meslapins.length,
-              itemBuilder: (context, index) {
-                // 3. ON ATTRAPE LE LAPIN N°index
-                final lapin = meslapins[index];
-
-                // 4. ON DESSINE LA CARTE POUR CE LAPIN
-                return Card(
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 8,
-                  ),
-                  elevation: 3,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  child: ListTile(
-                    leading: const Icon(Icons.pets, color: Colors.green),
-                    title: Text(
-                      "ID : ${lapin.id} (${lapin.race})",
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(
-                      "Sexe : ${lapin.sexe == "male" ? "Mâle" : "Femelle"} • Malade : ${lapin.estmalade ? "Oui" : "Non"}",
-                    ),
-                    trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                    // --- ÉTAPE SUIVANTE : LE CLIC ---
-                    onTap: () {
-                      print("Cliqué sur le lapin : ${lapin.id}");
-                    },
-                  ),
-                ); // Fin de la Card
-              }, // Fin du itemBuilder
-            ), // Fin de la ListView.builder
-          ), // Fin de l'Expanded
-        ], // Fin des enfants du Column
-      ),
     ); // Fin du Scaffold
   } // Fin du build
 

@@ -3,6 +3,9 @@ import 'package:projetelevage/pages/messagerie.dart';
 import 'package:projetelevage/pages/sante.dart';
 import 'package:projetelevage/pages/shop.dart';
 import 'package:projetelevage/pages/accueil.dart';
+import 'package:projetelevage/pages/notification.dart';
+import 'package:projetelevage/pages/appbar.dart';
+import 'package:projetelevage/pages/drawer.dart';
 
 void main() {
   runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: HomPage()));
@@ -397,17 +400,33 @@ class HomPage extends StatefulWidget {
 }
 
 class _HomPageState extends State<HomPage> {
-  final pages = [Accueil(), SanteEtGestion(), Messagerie(), ShoppingEtVente()];
+  final pages = [
+    Accueil(),
+    SanteEtGestion(),
+    Messagerie(),
+    ShoppingEtVente(),
+    Notifications(),
+  ];
+  final titres = ["ACCUEIL", "SANTÉ", "MESSAGES", "BOUTIQUE", "NOTIFICATIONS"];
   int indexpages = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: buildMonappbar(context, titres[indexpages], () {
+        // VOICI L'ACTION QUI S'ÉXÉCUTE QUAND ON CLIQUE SUR LA CLOCHE
+        setState(() {
+          indexpages = 4; // On passe à la page Notifications
+        });
+      }),
+      drawer: Mondrawer(),
+
       body: pages[indexpages],
       // Fin du body
       bottomNavigationBar: NavigationBar(
-        onDestinationSelected: (int Index) {
+        selectedIndex: (indexpages > 3) ? 0 : indexpages,
+        onDestinationSelected: (int index) {
           setState(() {
-            indexpages = Index;
+            indexpages = index;
           });
         },
         backgroundColor: Colors.blueGrey,
